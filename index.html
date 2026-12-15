@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Frazioni in azione</title>
+<meta name="claude:search" content="Gioco di matematica per la quinta primaria sulle frazioni di un numero. Cinque livelli tutti liberi, schema a barra da colorare e aiuto. Ogni 5 risposte giuste si conquista una stella, un calendario ricorda le stelle della settimana e con 5 stelle si ritira un riconoscimento da salvare o stampare. Simile a un allenamento di matematica a stelle.">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef8f6;--card:#fff;--ink:#12343f;--mut:#5b7b84;--teal:#0a9396;--gold:#ffb703;--gold2:#e09f00;--ok:#2a9d58;--no:#d1495b;--cell:#d6ece9;--key:#fff;--sh:#bcd8d4;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d252c;--card:#16363f;--ink:#e8f6f4;--mut:#93b5bb;--teal:#3cc4c6;--cell:#24505a;--key:#1d4550;--sh:#0a1c21;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d252c;--card:#16363f;--ink:#e8f6f4;--mut:#93b5bb;--teal:#3cc4c6;--cell:#24505a;--key:#1d4550;--sh:#0a1c21;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:800 18px/1.35 Nunito,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body:not(:has(input)){user-select:none}
+#app{max-width:880px;margin:0 auto;padding:14px 16px 40px}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+h1{font-size:clamp(34px,7vw,56px);margin:10px 0 4px;font-weight:900;line-height:1.05}
+.sub{color:var(--mut);margin:0 0 14px;font-size:20px}
+.top{display:flex;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.chip{background:var(--card);border-radius:99px;padding:8px 14px;box-shadow:0 3px 0 var(--sh);font-size:17px}
+.lvs{display:grid;gap:12px;margin-top:16px}
+.lv{display:flex;gap:14px;align-items:center;text-align:left;background:var(--card);border-radius:22px;padding:14px 16px;box-shadow:0 5px 0 var(--sh)}
+.lv .ic{font-size:38px;width:56px;text-align:center}
+.lv b{display:block;font-size:23px}.lv small{color:var(--mut);font-size:16px;font-weight:700}
+.lv .st{margin-left:auto;font-size:19px;white-space:nowrap;color:var(--teal)}
+.card{background:var(--card);border-radius:26px;padding:20px 18px;box-shadow:0 6px 0 var(--sh)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0}
+.cal div{background:var(--cell);border-radius:12px;padding:6px 2px;text-align:center;line-height:1.2}
+.cal div.now{outline:3px solid var(--teal)}
+.cal small{display:block;color:var(--mut);font-size:14px}.cal b{display:block;font-size:20px}.cal span{display:block;font-size:15px;min-height:20px}
+.tt{text-align:center;font-size:21px}
+.prog{height:12px;background:var(--cell);border-radius:9px;overflow:hidden;margin:0 0 12px}.prog i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.qn{color:var(--mut);font-size:16px}
+.q{font-size:clamp(22px,4.6vw,30px);margin:6px 0 14px;line-height:1.5}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .15em;line-height:1.05;font-size:1.1em}
+.fr b{padding:0 .25em;border-bottom:3px solid currentColor}.fr i{font-style:normal}
+.bar{display:flex;gap:4px;margin:6px 0 4px}
+.bar span{flex:1;height:64px;border-radius:12px;background:var(--cell);display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer;transition:background .15s;border:3px solid transparent}
+.bar span.on{background:var(--gold);color:#3b2a00;border-color:var(--gold2)}
+.cap{color:var(--mut);font-size:17px;min-height:24px}
+.ans{text-align:center;margin:12px 0 4px}
+.inp{display:inline-block;min-width:150px;padding:6px 22px;border-radius:18px;border:4px solid var(--teal);font-size:46px;background:var(--bg)}
+.fb{min-height:60px;text-align:center;font-size:21px;margin-top:8px}
+.good{color:var(--ok);font-size:30px}.bad{color:var(--no);font-size:24px}.sol{color:var(--mut);font-size:19px;margin-top:4px}
+.btn{border-radius:16px;padding:12px 26px;font-size:22px;background:var(--teal);color:#fff;box-shadow:0 5px 0 #06696b;margin:8px 4px 0}
+.btn.sec{background:var(--card);color:var(--ink);box-shadow:0 4px 0 var(--sh);border:2px solid var(--cell)}
+.btn.go{background:var(--ok);box-shadow:0 5px 0 #1b6e3e}
+.row{text-align:center}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;max-width:480px;margin-inline:auto}
+.k{height:clamp(58px,10vw,76px);border-radius:18px;background:var(--key);font-size:32px;box-shadow:0 5px 0 var(--sh);touch-action:manipulation}
+.k:active{transform:translateY(4px);box-shadow:0 1px 0 var(--sh)}
+.k.d{background:var(--no);color:#fff}.k.c{background:var(--teal);color:#fff}
+.res{text-align:center}.stars{font-size:40px;margin:6px 0;word-break:break-all}
+.foot{text-align:center;color:var(--mut);margin-top:26px;font-size:17px}
+.nm{font:inherit;font-size:26px;padding:8px 14px;border-radius:14px;border:3px solid var(--teal);background:var(--bg);color:var(--ink);width:100%;max-width:420px;margin-top:6px}
+#cert{background:#fff;color:#12343f;border:10px solid #0a9396;outline:4px solid #ffb703;outline-offset:-24px;border-radius:6px;text-align:center;padding:40px 20px;margin:18px 0}
+#cert .ct{font-size:clamp(30px,6vw,46px);font-weight:900}#cert .cm{font-size:72px;line-height:1.3}
+#cert .cn{font-size:clamp(28px,6vw,44px);font-weight:900;margin:6px 0}#cert p{font-size:clamp(18px,3.4vw,24px);margin:8px 0}
+#cert .cw{color:#5b7b84;margin:14px 0}#cert .cs{font-size:22px;font-weight:900;margin-top:22px}
+@media print{body *{visibility:hidden}#cert,#cert *{visibility:visible}#cert{position:absolute;left:0;top:0;width:100%;margin:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const $=s=>document.querySelector(s),app=$("#app"),KEY="frazioniAzione_v2",DEF="Un campione di frazioni";
+const fmt=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const mon=()=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return d};
+const fresh=()=>({w:fmt(mon()),days:{},cnt:[0,0,0,0,0],ls:[0,0,0,0,0]});
+let P=fresh();
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.cnt&&o.days)P=o}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const wk=()=>{if(P.w!==fmt(mon())){const t=tot(),w=P.w;P=fresh();if(t>=5)P.prev={w,t};save()}if(P.prev&&fmt(new Date())!==P.w){delete P.prev;save()}};
+const tot=()=>Object.values(P.days).reduce((a,b)=>a+b,0);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
+const fr=(n,d)=>`<span class="fr"><b>${n}</b><i>${d}</i></span>`;
+const LV=[["Una parte","Una frazione con 1 sopra","🍕"],["Più parti","Frazioni con più parti","🧩"],["Problemi","Storie con le frazioni","📖"],["Dal pezzo al tutto","Trova il numero intero","🔍"],["Due passaggi","Il resto e le frazioni del resto","🚀"]];
+const T3=[["Nell’album ci sono {N} figurine: {f} sono doppie.","Quante sono le figurine doppie?"],["Marta ha {N} euro e ne spende {f}.","Quanti euro spende?"],["Un libro ha {N} pagine. Giulia ne ha lette {f}.","Quante pagine ha letto?"],["In una scuola ci sono {N} alunni: {f} va in mensa.","Quanti alunni vanno in mensa?"],["Un nastro è lungo {N} cm. Ne tagli {f}.","Quanti cm tagli?"],["Una torta ha {N} fette: ne mangiamo {f}.","Quante fette mangiamo?"]];
+const T4=[["{f} delle figurine di Leo sono {X}.","Quante figurine ha Leo?"],["Sara ha speso {X} euro, cioè {f} dei suoi soldi.","Quanti euro aveva?"],["Ho letto {X} pagine: sono {f} del libro.","Quante pagine ha il libro?"],["{X} bambini sono {f} di tutti i bambini del parco.","Quanti bambini ci sono nel parco?"]];
+const fill=(s,N,d,n,X)=>s.replace("{N}",N).replace("{f}",fr(n,d)).replace("{X}",X);
+function gen(lv){let d,n,k,N,X,t;
+ if(lv<3){d=lv==1?R(2,5):R(3,8);n=lv==1?1:R(2,d-1);k=R(2,9);N=d*k;
+  return{h:`Calcola ${fr(n,d)} di <b>${N}</b>.`,a:n*k,bar:{d,n,cap:`Una parte vale ${k}`,v:k},st:`Dividi ${N} in ${d} parti uguali: ${N} : ${d} = ${k}. `+(n>1?`Poi prendi ${n} parti: ${k} × ${n} = ${n*k}.`:"Una parte è già la risposta.")}}
+ if(lv==3){d=R(2,8);n=R(1,d-1);k=R(2,9);N=d*k;t=pick(T3);
+  return{h:fill(t[0],N,d,n)+` <b>${t[1]}</b>`,a:n*k,bar:{d,n,cap:`Una parte vale ${k}`,v:k},st:`${N} : ${d} = ${k} (una parte). ${k} × ${n} = ${n*k}.`}}
+ if(lv==4){d=R(2,6);n=R(1,d-1);k=R(2,9);X=n*k;N=d*k;t=pick(T4);
+  return{h:fill(t[0],N,d,n,X)+` <b>${t[1]}</b>`,a:N,bar:{d,n,pre:1,cap:`Le ${n} parti colorate valgono ${X}`,v:k},tip:`Quanto vale una parte? Dividi ${X} per ${n}.`,st:`${n} parti valgono ${X}, quindi una parte vale ${X} : ${n} = ${k}. Il tutto ha ${d} parti: ${k} × ${d} = ${N}.`}}
+ if(R(0,1)){d=R(3,8);n=R(1,d-1);k=R(2,8);N=d*k;
+  return{h:`Un negozio ha ${N} magliette e ne vende ${fr(n,d)}. <b>Quante ne restano?</b>`,a:N-n*k,bar:{d,n,late:1,cap:`Una parte vale ${k}: le magliette vendute sono quelle colorate`,v:k},tip:"Trova quante ne vende, poi togli dal totale.",st:`Una parte vale ${N} : ${d} = ${k}. Restano ${d-n} parti: ${k} × ${d-n} = ${N-n*k}.`}}
+ const p=pick([[2,3],[4,3],[3,2],[5,2]]);d=p[0];const e=p[1];N=d*e*R(2,5);const r1=N-N/d,s2=r1/e;
+ return{h:`Luca ha ${N} euro. Ne spende ${fr(1,d)}; poi spende ${fr(1,e)} dei soldi che gli restano. <b>Quanti euro gli restano alla fine?</b>`,a:r1-s2,bar:null,tip:`Prima calcola quanto resta dopo ${fr(1,d)}. Poi prendi ${fr(1,e)} di quel resto.`,st:`Prima spesa: ${N} : ${d} = ${N/d}, restano ${N} − ${N/d} = ${r1}. Seconda spesa: ${r1} : ${e} = ${s2}. Restano ${r1} − ${s2} = ${r1-s2}.`}}
+let G=null,AC=null;
+function beep(ok){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();(ok?[660,880]:[260,200]).forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+i*.1;o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.18,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+.2);o.connect(g).connect(AC.destination);o.start(s);o.stop(s+.22)})}catch(e){}}
+function cal(){const m=mon(),t=fmt(new Date()),N=["Lun","Mar","Mer","Gio","Ven","Sab","Dom"];
+ return `<div class="cal">${N.map((n,i)=>{const d=new Date(m);d.setDate(m.getDate()+i);const k=fmt(d),s=P.days[k]||0;return `<div class="${k==t?"now":""}"><small>${n}</small><b>${d.getDate()}</b><span>${s?"⭐"+s:"·"}</span></div>`}).join("")}</div>`}
+function menu(){wk();G=null;const t=tot();
+ app.innerHTML=`<h1>Frazioni in azione</h1><p class="sub">Scegli il livello che vuoi. Ogni 5 risposte giuste in un livello conquisti una stella!</p><div class="card"><b>La tua settimana</b>${cal()}<div class="tt">Stelle della settimana: <b>${t}</b>${t>=5?" 🏅":""}</div>${t>=5?`<div class="row"><button class="btn go" onclick="cert()">🏅 Ritira il riconoscimento</button></div>`:`<div class="cap" style="text-align:center">Con 5 stelle ricevi un riconoscimento. Il lunedì si ricomincia da capo.</div>`}</div>${P.prev?`<div class="card" style="margin-top:16px;text-align:center"><b>Il riconoscimento della settimana scorsa ti aspetta fino a stasera</b><div class="row"><button class="btn go" onclick="cert(1)">🏅 Ritira il riconoscimento</button></div></div>`:""}<div class="lvs">${LV.map((l,i)=>{const c=P.cnt[i],s=P.ls[i];return `<button class="lv" onclick="play(${i+1})"><span class="ic">${l[2]}</span><span><b>Livello ${i+1}: ${l[0]}</b><small>${l[1]}</small></span><span class="st">${"●".repeat(c)}${"○".repeat(5-c)}${s?" ⭐"+s:""}</span></button>`}).join("")}</div><p class="foot">Buon lavoro! Il vostro maestro Maurizio</p>`}
+function play(lv){wk();G={lv};newQ();q()}
+function newQ(){Object.assign(G,{c:gen(G.lv),att:0,hint:0,inp:"",fb:"",st:"ask",earned:0})}
+function barH(c){const b=c.bar;if(!b||(b.late&&!G.hint))return"";
+ const on=i=>i<b.n&&(b.pre||G.hint);
+ return `<div class="bar">${[...Array(b.d)].map((_,i)=>`<span class="${on(i)?"on":""}" onclick="this.classList.toggle('on')">${G.hint?b.v:""}</span>`).join("")}</div><div class="cap">${G.hint||b.pre?b.cap:"Tocca le parti per colorarle"}</div>`}
+function q(){const c=G.c,done=G.st=="done",n=P.cnt[G.lv-1];
+ const tip=G.hint&&c.tip&&!done?`<div class="sol">💡 ${c.tip}</div>`:"";
+ app.innerHTML=`<div class="top"><button class="chip" onclick="menu()">← Menu</button><span class="chip">${LV[G.lv-1][2]} Livello ${G.lv}</span><span class="chip">⭐ ${"●".repeat(n)}${"○".repeat(5-n)}</span></div><div class="prog"><i style="width:${n/5*100}%"></i></div><div class="card"><div class="qn">${G.earned?"Hai completato i 5 giusti!":"Ancora "+(5-n)+" risposte giuste per la stella"}</div><div class="q">${c.h}</div>${barH(c)}<div class="ans"><span id="inp" class="inp">${G.inp||"?"}</span></div><div class="fb">${G.fb||tip}${done?`<div class="row"><button class="btn go" onclick="nxt()">${G.earned?"Prendi la stella ⭐":"Avanti"}</button></div>`:""}</div>${done?"":`<div class="row"><button class="btn sec" onclick="G.hint=1;q()">💡 Aiuto</button></div>`}</div>${done?"":`<div class="pad">${[1,2,3,4,5,6,7,8,9].map(x=>`<button class="k" onclick="press('${x}')">${x}</button>`).join("")}<button class="k d" onclick="press('d')">⌫</button><button class="k" onclick="press('0')">0</button><button class="k c" onclick="chk()">✔</button></div>`}`}
+function press(x){if(!G||G.st!="ask")return;if(x=="d")G.inp=G.inp.slice(0,-1);else if(G.inp.length<4)G.inp+=x;$("#inp").textContent=G.inp||"?"}
+function chk(){if(!G||G.st!="ask"||!G.inp)return;wk();const c=G.c,i=G.lv-1;
+ if(+G.inp==c.a){G.st="done";beep(1);G.fb=`<div class="good">✔ Esatto!</div>`;P.cnt[i]++;
+  if(P.cnt[i]>=5){P.cnt[i]=0;P.ls[i]++;const k=fmt(new Date());P.days[k]=(P.days[k]||0)+1;G.earned=1}save()}
+ else if(!G.att){G.att=1;G.inp="";G.fb="Non ci siamo ancora… riprova! Puoi usare l’aiuto.";beep(0)}
+ else{G.st="done";beep(0);G.fb=`<div class="bad">La risposta era <b>${c.a}</b></div><div class="sol">${c.st}</div>`}
+ q()}
+function nxt(){if(G.earned)return star();newQ();q()}
+function star(){const t=tot(),l=G.lv;
+ app.innerHTML=`<div class="card res"><h1>⭐ Una stella!</h1><p>Hai conquistato una stella nel livello ${l}.</p><div class="stars">${"⭐".repeat(Math.min(t,15))}</div><p>Stelle della settimana: <b>${t}</b></p>${t==5?`<p class="good">Sono 5! Hai diritto al riconoscimento 🏅</p><div class="row"><button class="btn go" onclick="cert()">🏅 Ritira il riconoscimento</button></div>`:""}<div class="row"><button class="btn" onclick="newQ();q()">Continua il livello ${l}</button><button class="btn sec" onclick="menu()">Menu</button></div></div>`}
+function wkTxt(m){m=m||mon();const e=new Date(m);e.setDate(m.getDate()+6);const f=d=>d.toLocaleDateString("it-IT",{day:"numeric",month:"long"});return "Settimana dal "+f(m)+" al "+f(e)}
+let CERT={t:0,m:null,p:0};
+function cert(pv){G=null;const t=pv?P.prev.t:tot();CERT={t,m:pv?new Date(P.prev.w+"T12:00:00"):mon(),p:pv?1:0};
+ app.innerHTML=`<div class="top"><button class="chip" onclick="menu()">← Menu</button></div><div class="card"><label for="nm" class="sub">Scrivi il tuo nome per il riconoscimento</label><br><input id="nm" class="nm" maxlength="24" autocomplete="off" oninput="$('#cn').textContent=this.value.trim()||DEF"></div><div id="cert"><div class="ct">Riconoscimento</div><div class="cm">🏅</div><div class="cn" id="cn">${DEF}</div><p>ha conquistato <b>${t} stelle</b> ${pv?"la settimana scorsa":"questa settimana"}<br>giocando a «Frazioni in azione»</p><div class="cw">${wkTxt(CERT.m)}</div><div class="cs">Il vostro maestro Maurizio</div></div><div class="row"><button class="btn" onclick="dl()">💾 Salva</button>${window.claude?"":`<button class="btn sec" onclick="window.print()">🖨️ Stampa</button>`}</div>`}
+function png(nm){const c=document.createElement("canvas");c.width=1200;c.height=850;const x=c.getContext("2d"),F="Nunito, system-ui, sans-serif";
+ x.fillStyle="#fff";x.fillRect(0,0,1200,850);x.strokeStyle="#0a9396";x.lineWidth=14;x.strokeRect(30,30,1140,790);x.strokeStyle="#ffb703";x.lineWidth=6;x.strokeRect(54,54,1092,742);
+ x.textAlign="center";x.fillStyle="#12343f";
+ x.font=`900 78px ${F}`;x.fillText("Riconoscimento",600,190);x.font="100px serif";x.fillText("🏅",600,325);
+ x.font=`900 62px ${F}`;x.fillText(nm||DEF,600,435);
+ x.font=`800 38px ${F}`;x.fillText(`ha conquistato ${CERT.t} stelle ${CERT.p?"la settimana scorsa":"questa settimana"}`,600,515);x.fillText("giocando a «Frazioni in azione»",600,565);
+ x.font=`800 32px ${F}`;x.fillStyle="#5b7b84";x.fillText(wkTxt(CERT.m),600,645);
+ x.font=`900 34px ${F}`;x.fillStyle="#12343f";x.fillText("Il vostro maestro Maurizio",600,745);return c}
+async function dl(){const c=png($("#nm").value.trim()),b=await new Promise(r=>c.toBlob(r,"image/png")),fn="riconoscimento-frazioni.png";
+ let d=null;try{d=window.claude?await claude.use("downloads"):null}catch(e){}
+ try{if(d)await d.save({filename:fn,data:b});else{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();a.remove()}}catch(e){}}
+document.addEventListener("keydown",e=>{if(!G||e.target.tagName=="INPUT")return;if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key=="Backspace")press("d");else if(e.key=="Enter"){e.preventDefault();G.st=="done"?nxt():chk()}});
+wk();menu();
+</script>
+</body>
+</html>
